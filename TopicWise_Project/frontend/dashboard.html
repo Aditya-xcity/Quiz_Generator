@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TopicWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .search-container {
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+        }
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: rgba(35, 134, 50, 0.1);
+            color: var(--text-main);
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            background: rgba(201, 84, 175, 0.15);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+        .search-btn {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">TopicWise</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" style="color: var(--primary);">Dashboard</a>
+            <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem; margin-left: 1rem;" onclick="localStorage.removeItem('user')">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="glass-panel" style="max-width: 1000px;">
+            <h1 style="font-size: 2.5rem; text-align: center;">Generate Your Custom Quiz</h1>
+            <p class="subtitle" style="text-align: center;">Type any topic (e.g. "Sorting", "Java", "DBMS") to instantly benchmark your knowledge.</p>
+            
+            <div class="search-container">
+                <input type="text" id="topicInput" class="search-input" placeholder="Enter a topic (e.g., Sorting Algorithms)..." onkeypress="handleEnter(event)">
+                <button class="btn btn-primary search-btn" onclick="generateQuiz()">Generate Quiz</button>
+            </div>
+
+            <!-- Admin Link Joiner -->
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                <h3 style="text-align: left; color: var(--text-primary); font-weight: 600;">Have an Admin Quiz Code?</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="adminLinkInput" class="form-control" placeholder="Enter Quiz Link ID (e.g. c7e92b1a)..." style="background: rgba(255, 255, 255, 0.05); border-radius: 10px;">
+                    <button class="btn btn-primary" style="background: #41a4e1; border: none; border-radius: 10px;" onclick="joinAdminQuiz()">Join Quiz</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; text-align: left; color: var(--text-muted); font-weight: 500;">Try These Examples:</h3>
+            <div class="topic-grid">
+                <div class="topic-card" onclick="setTopic('Sorting')">
+                    <div class="topic-icon">📊</div>
+                    <h3>Sorting Algorithms</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Beginner ➔ Expert Scaled</p>
+                </div>
+                
+                <div class="topic-card" onclick="setTopic('Java OOP')">
+                    <div class="topic-icon">☕</div>
+                    <h3>Java / OOP</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Beginner ➔ Expert Scaled</p>
+                </div>
+
+                <div class="topic-card" onclick="setTopic('DBMS')">
+                    <div class="topic-icon">🗄️</div>
+                    <h3>DBMS / SQL</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Beginner ➔ Expert Scaled</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function setTopic(topicName) {
+            document.getElementById('topicInput').value = topicName;
+            generateQuiz();
+        }
+
+        function handleEnter(e) {
+            if(e.key === 'Enter') {
+                generateQuiz();
+            }
+        }
+
+        function generateQuiz() {
+            const topic = document.getElementById('topicInput').value.trim();
+            if (!topic) {
+                alert("Please enter a topic first!");
+                return;
+            }
+            localStorage.setItem('customTopic', topic);
+            window.location.href = 'quiz.html';
+        }
+
+        function joinAdminQuiz() {
+            const linkId = document.getElementById('adminLinkInput').value.trim();
+            if (!linkId) {
+                alert("Please enter the Quiz Link ID provided by the admin!");
+                return;
+            }
+            
+            // Redirect to quiz page with the linkId embedded in the URL
+            window.location.href = `quiz.html?linkId=${linkId}`;
+        }
+    </script>
+</body>
+</html>

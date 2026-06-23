@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TopicWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">TopicWise Admin</a>
+        <div class="nav-links">
+            <span id="welcomeAdmin" style="color: var(--text-secondary); margin-right: 1rem;"></span>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container" style="align-items: flex-start; justify-content: flex-start; flex-direction: row; gap: 2rem;">
+        
+        <!-- Left Panel: Generate Link -->
+        <div class="glass-panel" style="flex: 1; max-width: 400px; padding: 2rem;">
+            <h2 style="margin-bottom: 1rem;">Generate Quiz Link</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.9rem;">
+                Create a specific link for a dynamic topic and share it with students.
+            </p>
+            
+            <form id="generateLinkForm">
+                <div class="form-group">
+                    <label>Quiz Topic</label>
+                    <input type="text" id="topicInput" class="form-control" required placeholder="e.g., General Knowledge, Java, History">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Link</button>
+            </form>
+
+            <div id="generatedLinkContainer" style="display: none; margin-top: 2rem; padding: 1rem; background: rgba(99, 102, 241, 0.1); border-radius: 0.5rem; border: 1px solid rgba(99,102,241,0.3); word-break: break-all;">
+                <p style="font-weight: 600; margin-bottom: 0.5rem; color: #818cf8;">Link Generated!</p>
+                <a href="#" id="generatedUrl" style="color: var(--text-primary);" target="_blank"></a>
+            </div>
+        </div>
+
+        <!-- Right Panel: Leaderboard and Past Links -->
+        <div style="flex: 2; display: flex; flex-direction: column; gap: 2rem; width: 100%;">
+            
+            <div class="glass-panel" style="max-width: 100%; padding: 2rem;">
+                <h2 style="margin-bottom: 1rem;">Student Leaderboard</h2>
+                <div style="overflow-x: auto;">
+                    <table id="leaderboardTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student</th>
+                                <th>Topic</th>
+                                <th>Score</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="max-width: 100%; padding: 2rem;">
+                <h2 style="margin-bottom: 1rem;">Active Quiz Links</h2>
+                <div style="overflow-x: auto;">
+                    <table id="linksTable">
+                        <thead>
+                            <tr>
+                                <th>Link ID</th>
+                                <th>Topic</th>
+                                <th>URL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="js/admin.js"></script>
+</body>
+</html>
