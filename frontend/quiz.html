@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopicWise | Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">TopicWise</a>
+        <div class="nav-links">
+            <span style="color: var(--text-secondary); margin-right: 1rem;">Logged in as: <strong id="currentUserDisplay" style="color:var(--text-primary);"></strong></span>
+            <a href="dashboard.html" class="btn btn-secondary" style="padding: 0.4rem 1rem;">Dashboard</a>
+            <a href="login.html" class="btn btn-primary" style="padding: 0.4rem 1rem;" onclick="localStorage.removeItem('user')">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        
+        <!-- Topic Selection Form (Hidden if Link is active) -->
+        <div id="topic-input-container" class="glass-panel" style="width: 100%; margin-bottom: 2rem;">
+            <h2>Choose Your Subject</h2>
+            <form id="topic-form" style="margin-top: 1.5rem; display: flex; gap: 1rem; width: 100%;">
+                <input type="text" id="topic" class="form-control" placeholder="E.g., Quantum Physics, Web Dev..." required style="flex: 1;">
+                <button type="submit" class="btn btn-primary">Generate Quiz</button>
+            </form>0
+        </div>
+
+        <div id="source-notice" style="display: none; margin-bottom: 1rem; padding: 0.75rem 1rem; border-left: 4px solid #d99a00; background: rgba(217, 154, 0, 0.15); border-radius: 0.5rem;"></div>
+
+        <div id="loading" style="display: none; text-align: center; margin: 3rem 0;">
+            <p style="font-size: 1.25rem; color: var(--primary); font-weight: 600;">Generating Intelligent Questions...</p>
+        </div>
+
+        <!-- Main Quiz Interface -->
+        <div id="question-container" style="display: none; width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 id="topic-display" style="font-size: 1.5rem; margin: 0;">Topic</h2>
+                <span id="progress-display" class="category-badge" style="margin: 0; background: rgba(47, 160, 68, 0.2); color: #2a809c;">Question 1</span>
+            </div>
+            
+            <div class="glass-panel" style="width: 100%; text-align: left; padding: 2rem;">
+                <p id="question-text" style="font-size: 1.25rem; font-weight: 600; line-height: 1.6; margin-bottom: 2rem;"></p>
+                
+                <div id="options-grid" class="answers-grid">
+                    <!-- Options populated via app.js -->
+                </div>
+
+                <div id="feedback-container" style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(205, 23, 129, 0.4); border-radius: 0.5rem; border-left: 4px solid var(--primary);">
+                    <h3 id="feedback-text" style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;"></h3>
+                    <p id="explanation-text" style="color: var(--text-secondary); line-height: 1.5;"></p>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+                <button id="next-btn" class="btn btn-primary" style="display: none;">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results UI -->
+        <div id="results-container" class="glass-panel" style="display: none; text-align: center; width: 100%;">
+            <h1 style="color: var(--text-primary); margin-bottom: 1rem;">Quiz Complete!</h1>
+            <p id="score-display" style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 2rem;"></p>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Your score has been saved to the leaderboard.</p>
+            <button id="restart-btn" class="btn btn-primary">Take Another Quiz</button>
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
